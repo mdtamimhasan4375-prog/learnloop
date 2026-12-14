@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Dashboard — LearnLoop</title><meta name="description" content="LearnLoop: learn new skills online with expert-led courses, projects and certificates.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap nav"><a class="logo" href="index.html">Learn<span>Loop</span><i>.</i></a>
+<nav class="links" id="navLinks"><a href="courses.html">Courses</a><a href="instructors.html">Instructors</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button><a class="btn alt small" href="login.html">Log in</a><a class="btn small" href="signup.html">Start free</a><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></div></header>
+
+<div class="wrap page-hero"><p class="crumb"><a href="index.html">Home</a> / Dashboard</p><h2 style="font-size:38px">👋 Welcome back, Learner</h2><p class="sub">Your courses, progress, wishlist and certificates in one place.</p></div>
+<section style="padding-top:28px"><div class="wrap dash-grid">
+<aside class="card side"><a class="on" href="dashboard.html">📚 My learning</a><a href="courses.html">🔍 Browse courses</a><a href="pricing.html">⭐ Upgrade to Plus</a><a href="instructors.html">👩‍🏫 Instructors</a><a href="faq.html">❓ Help & FAQ</a><a href="login.html">↩ Log out</a></aside>
+<div><div class="kpis">
+<div class="card kpi"><b id="kEnrolled">0</b><span>Enrolled courses</span></div>
+<div class="card kpi"><b>12</b><span>Lessons this week</span></div>
+<div class="card kpi"><b>🔥 6</b><span>Day learning streak</span></div>
+<div class="card kpi"><b id="kWish">0</b><span>Wishlist items</span></div></div>
+
+<div class="card" style="margin-bottom:22px"><h3 style="margin-bottom:16px">Continue learning</h3><div id="myCourses"></div>
+<div id="noCourses" class="empty" style="display:none"><p>You have not enrolled yet.</p><a class="btn" href="courses.html" style="margin-top:12px">Browse courses</a></div></div>
+
+<div class="card" style="margin-bottom:22px"><h3 style="margin-bottom:8px">🏆 Certificates</h3>
+<table><tr><th>Course</th><th>Completed</th><th>Status</th><th></th></tr>
+<tr><td>HTML & CSS Basics</td><td>Nov 2026</td><td><span class="badge">Verified</span></td><td><button class="btn alt small" onclick="toast('📄 Certificate download started (demo).')">Download</button></td></tr>
+<tr><td>English Speaking Confidence</td><td>In progress</td><td><span class="badge">68%</span></td><td><a class="btn alt small" href="course.html?id=5">Continue</a></td></tr></table></div>
+
+<div class="card"><h3 style="margin-bottom:16px">⚙️ Profile settings</h3>
+<form data-validate="settings" novalidate><div class="grid2">
+<div class="field"><label>Display name</label><input required value="Learner"><p class="err">Name is required.</p></div>
+<div class="field"><label>Email</label><input type="email" required value="learner@example.com"><p class="err">Enter a valid email.</p></div>
+<div class="field"><label>Learning goal</label><select><option>Get a new job</option><option>Promotion at work</option><option>Start a business</option><option>Personal growth</option></select></div>
+<div class="field"><label>Weekly reminder</label><select><option>Every Monday</option><option>Every day</option><option>Never</option></select></div></div>
+<button class="btn" type="submit">Save settings</button></form></div>
+</div></div></section>
+<footer><div class="wrap"><div class="foot">
+<div><a class="logo" href="index.html" style="color:#fff">Learn<span>Loop</span><i>.</i></a><p style="margin:14px 0">Practical online courses with projects, mentors and certificates — learn at your pace, from anywhere.</p>
+<form data-validate="newsletter" style="display:flex;gap:8px"><div class="field" style="flex:1;margin:0"><input type="email" required placeholder="Email for weekly tips" style="width:100%"><p class="err">Enter a valid email.</p></div><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Learn</h4><a href="courses.html">All courses</a><a href="courses.html?cat=Development">Development</a><a href="courses.html?cat=Design">Design</a><a href="courses.html?cat=Data">Data Science</a><a href="pricing.html">Pricing plans</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="instructors.html">Instructors</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Account</h4><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Forgot password</a><a href="dashboard.html">My dashboard</a></div>
+</div><div class="copy"><span>© 2026 LearnLoop. Demo project — original brand, no real payments or credentials.</span><span><a href="faq.html" style="display:inline">Help</a> · <a href="contact.html" style="display:inline">Support</a></span></div></div></footer>
+<script src="script.js"></script><script>
+function renderDash(){const e=enrolled(),w=wishlist();
+document.getElementById("kEnrolled").textContent=e.length;document.getElementById("kWish").textContent=w.length;
+const prog={1:64,5:68};document.getElementById("noCourses").style.display=e.length?"none":"block";
+document.getElementById("myCourses").innerHTML=e.map(id=>{const c=COURSES.find(x=>x.id===id);if(!c)return"";const p=prog[id]||8;
+return `<div style="display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);flex-wrap:wrap">
+<div style="width:64px;height:64px;border-radius:16px;background:${c.grad};display:grid;place-items:center;font-size:30px;flex:none">${c.icon}</div>
+<div style="flex:1;min-width:200px"><b>${c.title}</b><p class="meta">${p}% complete · ${c.lessons} lessons</p><div class="progress" style="margin-top:8px"><i style="width:${p}%"></i></div></div>
+<a class="btn small" href="course.html?id=${c.id}">Continue</a>
+<button class="btn alt small" onclick="unenroll(${c.id})">Remove</button></div>`}).join("")}
+function unenroll(id){store.set("learnloop_enrolled",enrolled().filter(x=>x!==id));toast("Course removed from your dashboard.");renderDash()}
+renderDash();
+</script></body></html>
